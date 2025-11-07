@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Happy Fes_Name to Your Friends</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="https://i.imgur.com/fcqTtzV.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+    <link href='https://fonts.googleapis.com/css?family=Sofia:&effect=neon' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Concert+One&family=Indie+Flower&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #f6ff00, #e1e8e7, #00ffe9);
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 80px; /* Space for fixed footer */
+            position: relative;
+            z-index: 1;
+        }
+
+        .greeting-marquee {
+            background-color: #ffb6c1;
+            border-radius: 17px;
+            box-shadow: rgba(0, 0, 0, 0.2) 5px 5px 5px;
+            color: deeppink;
+            padding: 4px 5px 3px;
+            margin: 10px auto;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-family: 'Concert One', sans-serif;
+            font-size: 35px;
+            color: #fff;
+            position: relative;
+            animation: glow 10s ease-in-out infinite;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* 3D effect for H1 */
+        figure {
+            transform-style: preserve-3d;
+            transform-origin: center center;
+            animation: wobble 5s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        h1:nth-child(2){ transform:translateZ(5px); }
+        h1:nth-child(3){ transform:translateZ(10px);}
+        h1:nth-child(4){ transform:translateZ(15px); }
+        h1:nth-child(5){ transform:translateZ(20px); }
+        h1:nth-child(6){ transform:translateZ(25px); }
+        h1:nth-child(7){ transform:translateZ(30px); }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px red; }
+            25% { text-shadow: 0 0 30px orange; }
+            50% { text-shadow: 0 0 30px forestgreen; }
+            75% { text-shadow: 0 0 30px cyan; }
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate3d(1, 1, 0, 40deg); }
+            25% { transform: rotate3d(-1, 1, 0, 40deg); }
+            50% { transform: rotate3d(-1, -1, 0, 40deg); }
+            75% { transform: rotate3d(1, -1, 0, 40deg); }
+        }
+
+        h2, h3 {
+            font-family: 'Indie Flower', cursive;
+            letter-spacing: 2px;
+            animation: rock 1s infinite;
+            margin: 10px 0;
+        }
+
+        h2 {
+            font-size: 38px;
+            color: #008000;
+        }
+
+        h3 {
+            font-size: 48px;
+            color: #f06414;
+            padding: 1px;
+            margin: 1px;
+        }
+
+        @keyframes rock {
+            0% { transform: rotate(-1deg); }
+            50% { transform: rotate(2deg); }
+            100% { transform: rotate(-1deg); }
+        }
+
+        p {
+            font-family: Tahoma, Arial, Helvetica, sans-serif;
+            font-size: 16pt;
+            color: #e60073;
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+
+        .highlight-text {
+            background-color: #ffc0cb;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        #countdown {
+            font-size: 20px;
+            font-weight: 500;
+            color: black;
+            margin-bottom: 20px;
+        }
+
+        #countdown i {
+            color: #f06414;
+        }
+
+        .footer-text {
+            font-size: 26px;
+            color: #e60073;
+            margin-top: 20px;
+        }
+
+        /* Fixed footer for sharing, but removed as per request */
+        .fixed-footer {
+            display: none; /* Hidden as per request */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-greeting">
+            <center>
+                <span style="font-size: 2em; color: #ffc0cb;">▅ ▆ ▇ HAPPY FES_NAME ▇ ▆ ▅</span>
+            </center>
+
+            <p id="countdown"></p>
+
+            <div class="greeting-marquee">
+                <marquee behavior="alternate"><b>“FES_NAME”</b></marquee>
+            </div>
+            <div class="greeting-marquee">
+                <marquee behavior="alternate"><b>FES_NAME</b></marquee>
+            </div>
+            <div class="greeting-marquee">
+                <marquee behavior="alternate"><b>|| FES_NAME ||</b></marquee>
+            </div>
+
+            <br><br>
+
+            <figure>
+                <h1 id="userNameDisplay1" style="text-transform: uppercase;"></h1>
+                <h1 id="userNameDisplay2" style="text-transform: uppercase;"></h1>
+                <h1 id="userNameDisplay3" style="text-transform: uppercase;"></h1>
+                <h1 id="userNameDisplay4" style="text-transform: uppercase;"></h1>
+                <h1 id="userNameDisplay5" style="text-transform: uppercase;"></h1>
+                <h1 id="userNameDisplay6" style="text-transform: uppercase;"></h1>
+                <h1 id="userNameDisplay7" style="text-transform: uppercase;"></h1>
+            </figure>
+
+            <br><br>
+            <p><strong class="highlight-text">Wishing you a very</strong></p>
+            <br>
+            <p><strong><span style="font-size: 2.5em; color: #e60073;">✪ <span style="font-family: 'trebuchet ms', geneva;">Happy FES_NAME</span> ✪</span></strong></p>
+            <br>
+            <p><strong class="highlight-text">to you and your lovely family</strong></p>
+            <br>
+            <p><span class="highlight-text">May this auspicious occasion of FES_NAME bring happiness, prosperity, health, and peace in your life.</span></p>
+            <br>
+            <p><span class="highlight-text">✪ I wish that this FES_NAME is your best one. ✪</span></p>
+            <br>
+            <p><span class="highlight-text">FES_NAME</span></p>
+            <br>
+            <h4 class="footer-text" id="signature"></h4>
+        </div>
+    </div>
+
+    <script>
+        // Prompt for user's name
+        let userName = prompt("Please Enter Your Name\n\n❤️❤️️❤️❤️");
+        if (userName === null || userName.trim() === "") {
+            userName = "Someone Special"; // Default name if nothing is entered
+        }
+
+        // Display user's name in all h1 elements
+        document.getElementById("userNameDisplay1").textContent = userName;
+        document.getElementById("userNameDisplay2").textContent = userName;
+        document.getElementById("userNameDisplay3").textContent = userName;
+        document.getElementById("userNameDisplay4").textContent = userName;
+        document.getElementById("userNameDisplay5").textContent = userName;
+        document.getElementById("userNameDisplay6").textContent = userName;
+        document.getElementById("userNameDisplay7").textContent = userName;
+
+        // Display user's name in signature
+        document.getElementById("signature").textContent = "by - " + userName;
+
+        // Countdown Timer (replace with a future date for a real countdown)
+        // For demonstration, setting a date in the future.
+        const countDownDate = new Date("December 25, 2025 00:00:00").getTime();
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "💕 Welcome 💕";
+            } else {
+                document.getElementById("countdown").innerHTML = `${days}<i> Days,</i> ${hours} <i>Hrs,</i> ${minutes}<i> Min,</i> ${seconds}<i> Sec</i>`;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
